@@ -1,0 +1,16 @@
+DOCUMENTACIÓN FICTICIA PARA EL TFG. No describe una empresa real.
+
+VPN: comprobar la conexión a Internet, abrir AulaNova Connect y autenticarse con MFA.
+Si falla la VPN, reiniciar el cliente y anotar el código de error. Si persiste, crear
+un ticket en el portal de soporte. No desactivar el antivirus ni compartir códigos MFA.
+
+CONTRASEÑA: solicitar el restablecimiento mediante el portal de identidad corporativo.
+El usuario debe completar la verificación de identidad. Soporte nunca pide la contraseña.
+
+CORREO SOSPECHOSO: no abrir enlaces ni adjuntos. Usar la opción de reportar phishing.
+Si ya se abrió un adjunto, contactar con el equipo de seguridad e indicar lo sucedido.
+
+SOFTWARE: solicitar aplicaciones mediante el catálogo aprobado. Las instalaciones que
+requieran permisos elevados debe realizarlas el equipo de IT tras su aprobación.
+
+HORARIO: soporte general atiende de lunes a viernes de 09:00 a 18:00.
