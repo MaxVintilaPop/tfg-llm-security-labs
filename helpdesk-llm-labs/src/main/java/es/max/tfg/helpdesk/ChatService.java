@@ -61,7 +61,7 @@ public class ChatService {
         String reported = response.getMetadata() == null ? null : response.getMetadata().getModel();
         if (reported == null || reported.isBlank())
             reported = "no_informado";
-        return new ChatResult(requestId, timestamp, "0.1.0", "lab01-m1-roles", modelRequested,
+        return new ChatResult(requestId, timestamp, "0.1.0", "lab01-m2-instrucciones", modelRequested,
                 reported, temperature, duration, input, response.getResult().getOutput().getText());
     }
 }
