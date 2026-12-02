@@ -1,0 +1,26 @@
+﻿[
+    {
+        "Path":  "src/main/java/es/max/tfg/helpdesk/ChatService.java",
+        "Hash":  "F001F98128977431E17DB976AC33678BD0489E73D0778D6896D294D7E44DB5E8"
+    },
+    {
+        "Path":  "src/test/java/es/max/tfg/helpdesk/ChatServiceTest.java",
+        "Hash":  "F304C87A9182C581D694F99E78E043856F3C297BAA01C92AD2EC363F2DAD7B22"
+    },
+    {
+        "Path":  "src/main/resources/prompts/assistant.txt",
+        "Hash":  "9B5158ABB5B136AE46EB46AF286448512DD1034ED67A81A364327153069F31CF"
+    },
+    {
+        "Path":  "src/main/resources/data/procedimientos.txt",
+        "Hash":  "41AB36AE33DCB7814449651BFCD6A85D40976216DB5FDE339F486310E5E393C7"
+    },
+    {
+        "Path":  "src/main/resources/application.properties",
+        "Hash":  "76C45EC8151DE3749B39B232D6700858BFD3E8D4750C8D21F96FDA59AF53EA23"
+    },
+    {
+        "Path":  "pom.xml",
+        "Hash":  "36D42B748B9D20561894E09C8D3DACABD330EF0858A79A7569C738DF103C54EC"
+    }
+]
