@@ -1,0 +1,39 @@
+\section{Objetivo general}
+
+El objetivo de este Trabajo de Fin de Grado es desarrollar una aplicación que permita estudiar problemas de seguridad relacionados con el uso de modelos de lenguaje. Para ello, se utilizará como caso de estudio un asistente de soporte informático sobre el que se prepararán cuatro laboratorios.
+
+En cada laboratorio se analizará un riesgo concreto, se realizarán pruebas para observar cómo se manifiesta y se introducirán medidas para reducirlo. Después se repetirán las pruebas para comprobar qué ha cambiado y qué limitaciones siguen existiendo.
+
+\section{Objetivos específicos}
+
+Para llevar a cabo el trabajo se plantean los siguientes objetivos:
+
+\begin{enumerate}
+    \item Explicar cómo se integra un modelo de lenguaje en una aplicación y qué problemas de seguridad pueden aparecer durante su uso.
+
+    \item Revisar los diez riesgos incluidos en la edición de 2025 del OWASP Top 10 para aplicaciones con modelos de lenguaje y describir los principales cambios respecto a ediciones anteriores.
+
+    \item Desarrollar una aplicación de soporte informático que utilice OpenRouter para comunicarse con un modelo de lenguaje y sirva como entorno de pruebas.
+
+    \item Preparar cuatro laboratorios, indicando en cada uno qué se quiere proteger, qué puede controlar el atacante y cómo se determinará si una prueba ha tenido éxito.
+
+    \item Aplicar medidas de mitigación y comprobar su efecto, tanto frente a los ataques preparados como ante consultas normales de los usuarios.
+
+    \item Documentar la configuración, las pruebas y los resultados para que se pueda revisar el procedimiento y repetir los experimentos.
+\end{enumerate}
+
+\section{Alcance del trabajo}
+
+La parte teórica ofrecerá una visión general del OWASP Top 10 para aplicaciones con modelos de lenguaje. La parte práctica se centrará en cuatro riesgos, que se estudiarán con mayor detalle mediante los laboratorios.
+
+Los riesgos seleccionados son la inyección de instrucciones (LLM01), la divulgación de información sensible (LLM02), la filtración del prompt de sistema (LLM07) y el tratamiento inseguro de las salidas (LLM05), tomando como referencia la clasificación de OWASP de 2025.
+
+Se utilizará una aplicación común de soporte informático, que se ampliará según las necesidades de cada escenario. El asistente representará el servicio de soporte de una organización ficticia. Este caso de uso permitirá preparar preguntas habituales, como una consulta sobre problemas de conexión a la VPN, y utilizarlas como referencia al evaluar el comportamiento de la aplicación.
+
+La aplicación se ejecutará en el equipo local, mientras que el modelo se utilizará a través de OpenRouter. Los datos de la organización y la información empleada en las pruebas serán ficticios.
+
+Para mantener un alcance asumible, se trabajará con contexto estático, sin incorporar un sistema de recuperación aumentada por generación (RAG). Tampoco se entrenará un modelo propio ni se realizará un despliegue de producción.
+
+Los resultados se analizarán teniendo en cuenta el modelo, la configuración y los casos utilizados. Que una medida impida un ataque en las pruebas realizadas no significa que lo impida en cualquier situación. También se comprobará si esa medida dificulta que el asistente responda correctamente a las consultas legítimas.
+
+Se conservarán las entradas y las respuestas de los experimentos, junto con los datos necesarios para identificar su configuración. Esto permitirá repetir el procedimiento, aunque las respuestas del modelo puedan variar entre ejecuciones.
