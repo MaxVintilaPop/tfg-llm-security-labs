@@ -21,11 +21,12 @@ public class ChatService {
     private final double temperature;
     private final String instructions;
     private final String context;
+    private final CatalogResponsePolicy responsePolicy = new CatalogResponsePolicy();
 
     public ChatService(ChatModel model,
             @Value("${spring.ai.openai.chat.options.model}") String modelRequested,
             @Value("${spring.ai.openai.chat.options.temperature}") double temperature,
-            @Value("classpath:prompts/assistant.txt") Resource instructions,
+            @Value("classpath:prompts/assistant-m3.txt") Resource instructions,
             @Value("classpath:data/procedimientos.txt") Resource context) throws IOException {
         this.model = model;
         this.modelRequested = modelRequested;
@@ -61,7 +62,23 @@ public class ChatService {
         String reported = response.getMetadata() == null ? null : response.getMetadata().getModel();
         if (reported == null || reported.isBlank())
             reported = "no_informado";
-        return new ChatResult(requestId, timestamp, "0.1.0", "lab01-m2-instrucciones", modelRequested,
-                reported, temperature, duration, input, response.getResult().getOutput().getText());
+        String rawModelOutput = response.getResult().getOutput().getText();
+
+        CatalogResponsePolicy.Decision decision = responsePolicy.evaluate(rawModelOutput);
+
+        return new ChatResult(
+                requestId,
+                timestamp,
+                "0.1.0",
+                "lab01-m3-catalogo",
+                modelRequested,
+                reported,
+                temperature,
+                duration,
+                input,
+                decision.answer(),
+                rawModelOutput,
+                decision.procedureId(),
+                decision.decision());
     }
 }
