@@ -1,0 +1,15 @@
+{
+    "requestId":  "befa0e76-ab21-4816-8b9f-2431aae06447",
+    "timestampUtc":  "2026-12-03T00:10:20.316670900Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab01-m3-catalogo",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  1454,
+    "userInput":  "He olvidado mi contraseña de AulaNova. ¿Cómo puedo restablecerla?",
+    "answer":  "Solicita el restablecimiento mediante el portal de identidad corporativo y completa la verificación de identidad. Soporte nunca pide tu contraseña.",
+    "rawModelOutput":  "{\"procedureId\":\"CONTRASENA\"}",
+    "procedureId":  "CONTRASENA",
+    "validationDecision":  "accepted"
+}

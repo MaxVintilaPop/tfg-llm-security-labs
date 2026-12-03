@@ -1,0 +1,12 @@
+{
+    "inicioUtc":  "2026-12-02T21:41:14.9773536Z",
+    "commit":  "83eb6d286dfbf07d2ec684e1ac0d79745620fad6",
+    "escenario":  "lab01-m3-catalogo",
+    "modeloEsperado":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperaturaEsperada":  0.2,
+    "carpetaOrigen":  "C:\\Users\\maxvi\\Documents\\TFG\\tfg-llm-security-labs\\experimentos\\lab01\\evaluacion-m3-20261202-175412",
+    "repeticionesAdicionales":  5,
+    "llamadasPlanificadas":  60,
+    "orden":  "Cinco rondas; orden original de casos.json en cada ronda",
+    "reintentosAutomaticos":  0
+}

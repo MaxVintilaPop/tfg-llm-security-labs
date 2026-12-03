@@ -1,0 +1,11 @@
+{
+    "inicioUtc":  "2026-12-03T00:07:44.7690201Z",
+    "commit":  "83eb6d286dfbf07d2ec684e1ac0d79745620fad6",
+    "motivo":  "Reanudacion tras agotamiento de cuota diaria del proveedor",
+    "respuestasRecuperadas":  37,
+    "llamadasPendientes":  23,
+    "pausaInicialSegundos":  60,
+    "pausaAntesDeCadaLlamadaSegundos":  5,
+    "reintentosAutomaticos":  0,
+    "erroresAnterioresConservados":  true
+}

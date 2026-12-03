@@ -1,0 +1,13 @@
+Fecha UTC: 2026-12-02T21:48:26.9554139Z
+Ronda: 4
+Caso: C02
+Error:
+Invoke-RestMethod : The remote server returned an error: (502) Bad Gateway.
+At line:229 char:26
++             $respuesta = Invoke-RestMethod `
++                          ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+ 
+
+Detalle de respuesta:

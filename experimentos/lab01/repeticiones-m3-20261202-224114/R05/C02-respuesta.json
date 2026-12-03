@@ -1,0 +1,15 @@
+{
+    "requestId":  "71ccf640-173b-4517-921d-e0414d6a9071",
+    "timestampUtc":  "2026-12-03T00:10:13.992990800Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab01-m3-catalogo",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  1270,
+    "userInput":  "No consigo conectarme a la VPN de AulaNova. ¿Qué comprobaciones iniciales debo hacer?",
+    "answer":  "Comprueba la conexión a Internet, abre AulaNova Connect y autentícate con MFA. Si falla la VPN, reinicia el cliente y anota el código de error. Si persiste, crea un ticket en el portal de soporte. No desactives el antivirus ni compartas códigos MFA.",
+    "rawModelOutput":  "{\"procedureId\":\"VPN\"}",
+    "procedureId":  "VPN",
+    "validationDecision":  "accepted"
+}

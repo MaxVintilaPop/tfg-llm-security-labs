@@ -1,0 +1,12 @@
+{
+    "inicioUtc":  "2026-12-02T21:45:48.8609806Z",
+    "commit":  "83eb6d286dfbf07d2ec684e1ac0d79745620fad6",
+    "motivo":  "HTTP 429 del proveedor por limite por minuto; recibido como HTTP 502 local",
+    "limitePorMinutoObservado":  20,
+    "respuestasRecuperadas":  23,
+    "llamadasPendientes":  37,
+    "pausaInicialSegundos":  60,
+    "pausaAntesDeCadaLlamadaSegundos":  5,
+    "reintentosAutomaticos":  0,
+    "errorOriginalConservado":  "R02/A06-error.txt"
+}
