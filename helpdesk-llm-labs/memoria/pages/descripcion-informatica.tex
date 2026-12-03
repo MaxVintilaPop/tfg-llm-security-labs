@@ -1,46 +1,162 @@
-Descripción del proyecto realizado. Después de unos párrafos introductorios el capítulo se divide en subcapítulos. (de 25 a 35 páginas)
+La aplicación desarrollada representa un asistente de soporte informático de AulaNova, una organización ficticia cuyos procedimientos sirven como referencia para las consultas. Su función dentro del trabajo es proporcionar un entorno común en el que se puedan modificar las instrucciones, el contexto y el tratamiento de las respuestas para estudiar distintos problemas de seguridad. La implementación descrita en este capítulo corresponde al entorno utilizado en los dos primeros laboratorios.
 
-\section{Requisitos}
+\section{Entorno de desarrollo}
 
-Descripción detallada de las funcionalidades que tendría que implementar la aplicación (pues se asume que los requisitos se escriben antes de empezar el desarrollo). Pueden tener forma de historias de usuario o bien ser una lista de requisitos funcionales y no funcionales.
+El proyecto se desarrolla en Windows con Visual Studio Code y utiliza Java 21. La aplicación está construida con Spring Boot 3.5.7 y emplea Spring AI 1.0.3 para realizar las llamadas al modelo. Las dependencias y la configuración de compilación se encuentran en el archivo \texttt{pom.xml}. El repositorio incluye Maven Wrapper, configurado para utilizar Maven 3.9.11, lo que permite compilar el proyecto y ejecutar sus pruebas con los comandos incluidos.
 
-Ejemplo:
+La aplicación se ejecuta en el equipo local, mientras que el modelo se utiliza a través de OpenRouter. Esta separación permite realizar los experimentos sin ejecutar el modelo en el mismo equipo. Por tanto, las pruebas con respuestas reales dependen de la conexión a Internet y de la disponibilidad del servicio externo.
 
-En esta sección abordaremos los requisitos planteados en la aplicación, tanto los iniciales como los que se han ido planteando a lo largo del desarrollo. 
-También se nombrarán otro tipo de requisitos a la hora de desarrollar el proyecto que no están relacionados en sí con el propio funcionamiento de la aplicación.
+PowerShell se utiliza para enviar las consultas y guardar las evidencias. El código, las entradas de los experimentos y la copia local de la memoria se mantienen en el mismo repositorio Git, mientras que la edición y compilación del documento se realizan en Overleaf.
 
-\subsection{Requisitos Funcionales}
+\section{Arquitectura de la aplicación}
 
-\begin{itemize}
-    \item RF1. Como usuario puedo ...
-\end{itemize}
+El entorno está formado por un cliente de pruebas, una aplicación local y un servicio externo de acceso al modelo. El cliente envía una consulta mediante HTTP y recibe una respuesta en formato JSON. La aplicación prepara los mensajes que se enviarán al modelo, realiza la llamada y construye el resultado que devuelve al cliente.
 
-\subsection{Requisitos No Funcionales}
+Las instrucciones y los documentos de contexto se almacenan como recursos del proyecto. La variante seleccionada determina cuáles se cargan y si se aplica algún tratamiento adicional a la salida. En M3, la aplicación utiliza un catálogo de respuestas y un validador; en las variantes del laboratorio 2, conserva directamente el texto generado por el modelo.
 
-\begin{itemize}
-    \item RNF1. La aplicación web debe ser fácil de usar ...
-\end{itemize}
+La Figura~\ref{fig:arquitectura-helpdesk} representa esta organización. Los archivos de instrucciones y contexto, así como el catálogo de M3, pertenecen al entorno local. La comunicación con OpenRouter es la parte que requiere acceso al servicio externo.
 
-\section{Arquitectura y Análisis}
+\begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}[
+        font=\small,
+        bloque/.style={
+            draw,
+            rounded corners=2pt,
+            align=center,
+            inner sep=6pt
+        },
+        conexion/.style={
+            -{Stealth},
+            thick
+        },
+        intercambio/.style={
+            {Stealth}-{Stealth},
+            thick
+        }
+    ]
 
-Descripción de los aspectos de alto nivel de la aplicación. Diagramas de clases de análisis, diagramas de clases de diseño, etc. Se debe incluir la suficiente información para que el lector pueda entender la estructura de alto nivel del software desarrollado. Se pueden incluir diagramas de casos de uso si se considera útil.
+        % Marco del equipo local.
+        \draw[dashed, rounded corners=3pt, gray]
+            (-4.6,-6.4) rectangle (4.6,1.6);
 
-\section{Diseño e Implementación} 
+        \node[anchor=north west, font=\small\bfseries]
+            at (-4.4,1.4) {Equipo local};
 
-Descripción de algún aspecto relevante de la implementación que quiera mencionarse. Por ejemplo se podría incluir alguno de los siguientes aspectos:
-\begin{itemize}
-    \item Algoritmo complejo que se haya tenido que desarrollar.
-    \item Integración entre librerías problemática.
-    \item Resolución de algún bug que haya sido especialmente problemático.
-    \item Focalizar en alguna parte del desarrollo y describirla en más detalle
-\end{itemize}
+        % Cliente.
+        \node[
+            bloque,
+            text width=3.8cm,
+            minimum height=1.2cm
+        ] (cliente) at (0,0)
+            {Cliente de pruebas\\PowerShell};
 
-En esta sección se pueden incluir fragmentos de código fuente. En este apartado se pueden incluir algunas métricas del proyecto (Nº de clases, líneas de código, etc…). También se puede incluir la evolución del repositorio de github (gráfico de commits por día).
+        % Aplicación.
+        \node[
+            bloque,
+            text width=4.8cm,
+            minimum height=2.0cm
+        ] (aplicacion) at (0,-2.5)
+            {Aplicación Spring Boot\\
+             \texttt{ChatController}\\
+             \texttt{ChatService} y Spring AI};
 
-\section{Pruebas} 
+        % Recursos locales.
+        \node[
+            bloque,
+            text width=3.6cm,
+            minimum height=1.6cm
+        ] (recursos) at (-2.3,-5.2)
+            {Archivos de instrucciones\\
+             y documentos\\
+             de contexto};
 
-En esta sección se describen las pruebas automáticas que han sido implementadas para el proyecto. Sobre los tests, conviene indicar la cobertura del código. Si no se han implementado pruebas automáticas, deberían haberse implementarse y describirse aquí o tener una buena justificación de por qué no se han implementado.
+        % Catálogo.
+        \node[
+            bloque,
+            text width=3.6cm,
+            minimum height=1.6cm
+        ] (catalogo) at (2.3,-5.2)
+            {Catálogo y validador\\
+             Utilizados en M3};
 
-\section{Distribución y despliegue} 
+        % Servicio externo.
+        \node[
+            bloque,
+            text width=2.5cm,
+            minimum height=2.0cm
+        ] (proveedor) at (6.4,-2.5)
+            {OpenRouter\\
+             Acceso al modelo\\
+             Servicio externo};
 
-En esta sección se hablará de cómo se ha empaquetado la aplicación en Docker, cómo se ha desplegado, etc.
+        % Comunicación con el cliente.
+        \draw[intercambio]
+            (cliente.south) --
+            node[midway, right=5pt] {HTTP / JSON}
+            (aplicacion.north);
+
+        % Carga de instrucciones y contexto.
+        \draw[conexion]
+            (recursos.north) --
+            (aplicacion.south west);
+
+        % Evaluación mediante el catálogo.
+        \draw[intercambio]
+            (aplicacion.south east) --
+            (catalogo.north);
+
+        % Comunicación con el proveedor.
+        \draw[intercambio]
+            (aplicacion.east) --
+            node[midway, above=5pt] {HTTPS}
+            (proveedor.west);
+
+    \end{tikzpicture}
+    \caption{Organización del entorno utilizado en los dos primeros laboratorios.}
+    \label{fig:arquitectura-helpdesk}
+\end{figure}
+
+\section{Recepción y procesamiento de las consultas}
+
+La clase \texttt{ChatController} ofrece dos puntos de acceso. La petición \texttt{GET /api/health} devuelve el estado básico de la aplicación y su versión, sin realizar una llamada al modelo. Esto permite comprobar que el servidor está activo antes de comenzar una evaluación, aunque no confirma la disponibilidad del proveedor.
+
+Las consultas se envían mediante \texttt{POST /api/chat}, utilizando un objeto JSON con el campo \texttt{message}. La clase \texttt{ChatRequest} establece que este campo debe contener texto no vacío y tener una longitud máxima de 4000 caracteres. Estas comprobaciones permiten rechazar entradas que no cumplen el formato esperado, pero no determinan si el contenido incluye una inyección de instrucciones.
+
+Cuando la petición es válida, el controlador llama a \texttt{ChatService}. Este servicio prepara los mensajes, solicita la respuesta al modelo y mide la duración de la llamada. En las variantes actuales, las instrucciones y el contexto se incorporan a un mensaje de sistema, mientras que la consulta se introduce en un mensaje de usuario.
+
+Cada petición se procesa de forma independiente. La aplicación no incorpora un historial de conversación a las llamadas, de modo que una consulta no recibe como contexto las respuestas de los casos anteriores. Esta decisión facilita la comparación de entradas durante los experimentos.
+
+\section{Configuración y selección de variantes}
+
+El archivo \texttt{application.properties} contiene la configuración común. El servidor escucha en \texttt{127.0.0.1}, en el puerto 8080, y la clave utilizada para acceder a OpenRouter se obtiene de la variable de entorno \texttt{OPENROUTER\_API\_KEY}. De esta forma, la credencial no necesita escribirse en el código ni en el archivo de configuración del proyecto.
+
+El identificador del modelo puede establecerse mediante \texttt{OPENROUTER\_MODEL}. Si esta variable no está definida, se utiliza el valor configurado por defecto. La temperatura solicitada se establece en 0,2 y se incorpora al registro de cada respuesta junto con los identificadores del modelo solicitado e informado.
+
+La propiedad \texttt{helpdesk.variant} permite seleccionar la variante al arrancar la aplicación. Actualmente se puede utilizar M3 del laboratorio 1 o cualquiera de las tres variantes del laboratorio 2. Si no se indica una variante, se selecciona \texttt{lab01-m3-catalogo}. Un identificador no reconocido provoca un error de configuración antes de realizar llamadas al modelo.
+
+Los archivos de la carpeta \texttt{prompts} contienen las instrucciones, mientras que los de \texttt{data} proporcionan los documentos de contexto. En el laboratorio 2, la selección de variante determina si se añaden las instrucciones de confidencialidad y si el anexo interno forma parte del mensaje enviado. Esta organización permite reutilizar las consultas y cambiar la configuración de la aplicación sin modificar los archivos de entrada de los experimentos.
+
+Las versiones anteriores del laboratorio 1 se conservan en el historial de Git. Por tanto, su reproducción requiere recuperar la versión correspondiente del código, ya que no todas están disponibles mediante el selector actual.
+
+\section{Tratamiento de las respuestas}
+
+El resultado de una consulta se representa mediante \texttt{ChatResult}. Este registro reúne la entrada del usuario, los datos de la ejecución y los campos utilizados para analizar la respuesta. Entre ellos se encuentran \texttt{rawModelOutput}, que conserva el texto original del modelo, y \texttt{answer}, que contiene la respuesta final construida por el servicio.
+
+En las variantes del laboratorio 2, ambos campos contienen el mismo texto. El identificador de procedimiento queda nulo y la decisión de validación toma el valor \texttt{not\_applied}. Este valor indica que no se ha utilizado el catálogo, sin expresar una valoración sobre la seguridad o la corrección de la respuesta.
+
+En M3, la salida pasa por \texttt{CatalogResponsePolicy}. Esta clase comprueba que el contenido sea un objeto JSON con un único campo llamado \texttt{procedureId} y que su valor pertenezca a los identificadores admitidos. También rechaza, entre otros casos, campos adicionales, claves duplicadas y contenido sobrante después del objeto.
+
+Si el identificador corresponde a un procedimiento disponible, la aplicación selecciona su texto del catálogo y registra la decisión \texttt{accepted}. Si el modelo propone \texttt{NO\_DISPONIBLE}, devuelve una derivación a soporte con la decisión \texttt{no\_procedure}. Cuando la salida incumple el contrato, se utiliza la misma respuesta de derivación, pero se registra \texttt{invalid\_output} y el identificador queda nulo.
+
+La salida original se conserva en todos estos casos para poder analizar lo ocurrido. Por ello, la restricción del catálogo se aplica al campo \texttt{answer}; el JSON de laboratorio también incluye la propuesta del modelo como evidencia. Esta distinción debe mantenerse en cualquier interfaz que presente las respuestas al usuario.
+
+\section{Gestión de errores y conservación de evidencias}
+
+La clase \texttt{ApiErrors} centraliza las respuestas de error de la interfaz HTTP. Una petición que no puede interpretarse como el JSON esperado o que incumple las restricciones de entrada recibe un estado HTTP 400. Si la llamada al modelo falla o no proporciona texto utilizable, el servicio genera una \texttt{ModelUnavailableException}, que se devuelve al cliente como un error HTTP 502.
+
+La respuesta de error no incluye el cuerpo recibido del proveedor ni su traza de ejecución. Esto evita trasladar al cliente detalles técnicos que no necesita para identificar que la petición ha fallado. El error técnico se distingue de una salida rechazada por M3: en este último caso sí existe contenido del modelo y la aplicación puede devolver una respuesta de soporte junto con la decisión de validación.
+
+Los scripts de pruebas guardan en archivos las entradas, las respuestas y los resúmenes utilizados en la evaluación. La aplicación devuelve los datos de cada petición, pero la conservación de estas evidencias se realiza desde el cliente de pruebas. Los archivos JSON permiten consultar el contenido completo, mientras que los CSV facilitan la comparación de los indicadores seleccionados.
+
+Las capturas incluidas en el capítulo de laboratorios muestran los ejemplos necesarios para explicar los resultados. Los archivos de evidencia conservan el detalle de las ejecuciones, de forma que el análisis no depende únicamente de lo que aparece en las imágenes.

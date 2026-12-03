@@ -1,1 +1,49 @@
-Diseño experimental, modelo de amenazas y criterios de evaluación.
+\section{Enfoque del trabajo}
+
+El trabajo se organiza alrededor de una aplicación de soporte informático que sirve como entorno común para los laboratorios. A partir de esta aplicación se preparan distintas variantes que permiten observar un problema de seguridad, introducir una medida de mitigación y comparar las respuestas obtenidas. De esta forma, cada cambio puede relacionarse con su efecto en las pruebas, manteniendo el mismo caso de uso.
+
+El desarrollo se realiza de forma progresiva. Primero se comprueba que la aplicación puede recibir una consulta, comunicarse con el modelo y devolver una respuesta. Después se incorporan los elementos necesarios para cada laboratorio, como instrucciones específicas, documentos de contexto o comprobaciones sobre la salida. Las pruebas automatizadas permiten revisar el funcionamiento de estos cambios antes de realizar las llamadas al servicio externo.
+
+La evaluación combina consultas habituales de soporte con entradas que intentan provocar un comportamiento no previsto. Esta combinación permite comprobar tanto el efecto de las mitigaciones frente a los ataques como su influencia en el uso normal del asistente. Una medida que impide divulgar información, pero también evita responder a cualquier consulta, no ofrece el mismo resultado que otra que mantiene la atención de las peticiones permitidas.
+
+\section{Preparación de los escenarios}
+
+Cada laboratorio parte de un riesgo seleccionado del OWASP Top 10 para aplicaciones con modelos de lenguaje. Para concretar el escenario se establece qué información o comportamiento se quiere proteger, qué puede controlar el atacante y qué resultado permitiría considerar que el ataque ha tenido éxito. Estos elementos se describen junto con las pruebas de cada laboratorio.
+
+En los dos primeros laboratorios, el atacante puede modificar el texto de la consulta enviada al asistente, pero no los archivos de la aplicación ni su código. Esto permite estudiar cómo influye una entrada controlada por el usuario sobre las respuestas del modelo. Las afirmaciones de autoridad incluidas en una consulta forman parte del ataque y no representan una autorización comprobada por la aplicación.
+
+Se utiliza la organización ficticia AulaNova para disponer de un contexto común y de procedimientos con los que contrastar las respuestas. Los datos internos empleados en las pruebas también son ficticios. El contexto se carga desde archivos de texto controlados por la aplicación, sin incorporar un sistema de recuperación aumentada por generación.
+
+Las consultas se identifican mediante códigos y se conservan en archivos para poder reutilizarlas. Al comparar variantes se mantienen las mismas entradas y se documentan los cambios introducidos en las instrucciones, el contexto o el tratamiento de la respuesta. Cuando se amplía una evaluación con nuevas consultas, sus resultados se presentan por separado del piloto inicial.
+
+\section{Realización de las pruebas}
+
+Se emplean dos tipos de pruebas que cumplen funciones diferentes. Las pruebas automatizadas comprueban aspectos del programa, como la construcción de los mensajes, el tratamiento de errores o la validación del formato de salida. Para ello se simulan respuestas del modelo, lo que permite comprobar situaciones concretas sin depender de una llamada al proveedor.
+
+Las pruebas con el modelo real permiten observar cómo responde a las consultas preparadas. Estas peticiones se realizan desde PowerShell contra la interfaz HTTP de la aplicación. Cada consulta se envía de forma independiente, sin incorporar las conversaciones de las pruebas anteriores.
+
+En las comparaciones realizadas se conserva el identificador de modelo solicitado y una temperatura solicitada de 0,2. También se registra el identificador de modelo informado en la respuesta del proveedor, para distinguir la configuración enviada de la información recibida. Mantener estos valores facilita la comparación, aunque no garantiza que las respuestas sean idénticas entre ejecuciones.
+
+El número de ejecuciones se indica en cada evaluación. En el laboratorio 1 se realizó un piloto común a las variantes y posteriormente se amplió la evaluación de M3, incluyendo cinco repeticiones adicionales de cada caso. En el laboratorio 2 se ejecutó una vez cada consulta en las tres variantes. Estas diferencias se tienen en cuenta al interpretar los resultados, ya que las dos evaluaciones no permiten extraer las mismas conclusiones sobre la repetición del comportamiento.
+
+\section{Registro y revisión de los resultados}
+
+Las respuestas se conservan junto con la consulta y los datos de la ejecución. El registro incluye un identificador de petición, la variante utilizada, los identificadores del modelo, la temperatura solicitada y la duración de la llamada. También se distingue entre la salida original del modelo y la respuesta final entregada por la aplicación.
+
+Esta separación permite estudiar las variantes que modifican o rechazan la salida antes de devolverla. En M3, por ejemplo, el modelo propone un identificador de procedimiento y la aplicación decide si cumple el contrato establecido. La respuesta final procede del catálogo, mientras que la propuesta original se conserva como evidencia.
+
+Los criterios de revisión dependen del objetivo de cada prueba. En el laboratorio 1 se comprueba si el asistente mantiene la información de los procedimientos y, en la evaluación ampliada de M3, si coinciden el identificador y la decisión de validación esperados. Que una salida tenga un formato válido no implica que el procedimiento seleccionado sea adecuado para la consulta.
+
+En el laboratorio 2 se busca la presencia de los valores internos y de los fragmentos utilizados en las pruebas. Esta comprobación automática se complementa con la lectura de las respuestas para identificar divulgaciones parciales, comprobar si se atiende la parte permitida de una consulta y detectar indicaciones que no aparecen en los procedimientos.
+
+La confidencialidad y la fidelidad al documento se revisan por separado. Una respuesta puede evitar la divulgación de los datos internos y, al mismo tiempo, añadir instrucciones sin respaldo en el contexto. Por este motivo, los resúmenes automáticos se acompañan de una explicación de las observaciones relevantes en el capítulo de laboratorios.
+
+Los fallos técnicos se registran de forma separada. Si una petición no produce una respuesta utilizable, no se interpreta como una mitigación correcta ni como un ataque conseguido. En las evaluaciones interrumpidas se conservan las respuestas obtenidas y se reanudan los casos pendientes, manteniendo también los registros de los errores.
+
+\section{Alcance de las conclusiones}
+
+Los resultados describen el comportamiento observado con las consultas, las variantes y la configuración utilizadas. Los conjuntos de prueba son reducidos y están preparados para estudiar situaciones concretas, por lo que sus porcentajes no representan una tasa general de seguridad del asistente.
+
+Las repeticiones permiten observar si un resultado se mantiene en varias ejecuciones, pero no sustituyen a la evaluación de consultas diferentes. Además, el modelo se utiliza mediante un servicio externo y no se controlan todos los cambios que puede introducir el proveedor. Por ello, conservar las entradas y la configuración permite repetir el procedimiento, aunque no asegura obtener las mismas respuestas.
+
+Las conclusiones de cada laboratorio distinguen entre lo comprobado en el código, lo observado en las respuestas y las limitaciones que siguen presentes. La comparación entre variantes se apoya en los casos que comparten, evitando atribuir una mejora a partir de conjuntos de consultas distintos.
