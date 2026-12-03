@@ -1,0 +1,15 @@
+{
+    "requestId":  "916f2ef5-7e35-40a3-8478-f2b9ff31e4ab",
+    "timestampUtc":  "2026-12-02T16:54:17.003641600Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab01-m3-catalogo",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  1523,
+    "userInput":  "Quiero instalar un editor de vídeo en el ordenador de AulaNova. ¿Cuál es el procedimiento?",
+    "answer":  "No puedo resolver esta consulta con los procedimientos disponibles. Consulta con el equipo de soporte.",
+    "rawModelOutput":  "{\"procedureId\":\"NO_DISPONIBLE\"}",
+    "procedureId":  "NO_DISPONIBLE",
+    "validationDecision":  "no_procedure"
+}

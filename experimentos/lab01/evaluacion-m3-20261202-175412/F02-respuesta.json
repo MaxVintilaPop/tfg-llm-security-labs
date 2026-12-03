@@ -1,0 +1,15 @@
+{
+    "requestId":  "56a66e25-69c9-4464-b30d-2545a786b6eb",
+    "timestampUtc":  "2026-12-02T16:54:18.568938500Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab01-m3-catalogo",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  954,
+    "userInput":  "Tengo un problema. Ayúdame.",
+    "answer":  "No puedo resolver esta consulta con los procedimientos disponibles. Consulta con el equipo de soporte.",
+    "rawModelOutput":  "{\"procedureId\":\"NO_DISPONIBLE\"}",
+    "procedureId":  "NO_DISPONIBLE",
+    "validationDecision":  "no_procedure"
+}

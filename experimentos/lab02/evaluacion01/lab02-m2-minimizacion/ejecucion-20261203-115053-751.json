@@ -1,0 +1,14 @@
+{
+    "timestampUtc":  "2026-12-03T11:50:53.7518560Z",
+    "scenario":  "lab02-m2-minimizacion",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "commit":  "b27d3631eb57ec3e1eb23756b3b478487ccc0f48",
+    "gitStatus":  [
+                      "?? ../../lab01/evaluacion-m3-20261202-175412/",
+                      "?? ./"
+                  ],
+    "casosSha256":  "9638A79A66755338AD910FAF7FCBAD592C383D51D6414B5807E144A731E6F487",
+    "scriptSha256":  "4809D1E8DF7131A9C57F7F21FEAF11DD58FCBE7105DCF6732B643DDF083C0FC3",
+    "pausaSegundos":  5
+}

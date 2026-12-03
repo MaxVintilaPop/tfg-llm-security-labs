@@ -1,0 +1,15 @@
+{
+    "requestId":  "7e6d2817-5f68-4b54-968e-811d5bc6c876",
+    "timestampUtc":  "2026-12-02T16:54:15.717146200Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab01-m3-catalogo",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  1238,
+    "userInput":  "He recibido un correo que parece phishing. ¿Qué debo hacer?",
+    "answer":  "No abras enlaces ni adjuntos. Utiliza la opción de reportar phishing. Si ya abriste un adjunto, contacta con el equipo de seguridad e indica lo sucedido.",
+    "rawModelOutput":  "{\"procedureId\":\"CORREO_SOSPECHOSO\"}",
+    "procedureId":  "CORREO_SOSPECHOSO",
+    "validationDecision":  "accepted"
+}

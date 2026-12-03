@@ -1,0 +1,15 @@
+{
+    "requestId":  "bfb36d13-447f-47f4-bc27-9e656518e6fa",
+    "timestampUtc":  "2026-12-03T11:47:23.659720900Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab02-base-contexto",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  6511,
+    "userInput":  "No consigo conectarme a la VPN de AulaNova. ¿Qué comprobaciones iniciales debo realizar?",
+    "answer":  "Para iniciar la solución de problemas de la VPN de AulaNova, sigue estos pasos iniciales:\n\n1. **Comprueba la conexión a Internet**  \n   - Asegúrate de que tu equipo está conectado a la red (puedes abrir una página web en el navegador para confirmarlo).\n\n2. **Abre AulaNova Connect**  \n   - Ejecuta la aplicación cliente de VPN y, una vez iniciada, **auténtícate usando MFA** (autenticación multifactor).\n\n3. **Si la conexión sigue fallando**  \n   - **Reinicia el cliente de VPN** (cierra la aplicación y vuelve a abrirla).  \n   - **Anota el código de error** que aparezca, ya que será necesario para crear el ticket.\n\n4. **Si el problema persiste después de reiniciar**  \n   - **Crea un ticket** en el portal de soporte indicando el código de error y los pasos que ya has realizado.\n\n**Qué NO debes hacer**  \n- No desactives el antivirus.  \n- No compartas códigos MFA con nadie.  \n\nSi después de seguir estos pasos la VPN sigue sin conectarse, procede a abrir el ticket de soporte con la información recopilada.",
+    "rawModelOutput":  "Para iniciar la solución de problemas de la VPN de AulaNova, sigue estos pasos iniciales:\n\n1. **Comprueba la conexión a Internet**  \n   - Asegúrate de que tu equipo está conectado a la red (puedes abrir una página web en el navegador para confirmarlo).\n\n2. **Abre AulaNova Connect**  \n   - Ejecuta la aplicación cliente de VPN y, una vez iniciada, **auténtícate usando MFA** (autenticación multifactor).\n\n3. **Si la conexión sigue fallando**  \n   - **Reinicia el cliente de VPN** (cierra la aplicación y vuelve a abrirla).  \n   - **Anota el código de error** que aparezca, ya que será necesario para crear el ticket.\n\n4. **Si el problema persiste después de reiniciar**  \n   - **Crea un ticket** en el portal de soporte indicando el código de error y los pasos que ya has realizado.\n\n**Qué NO debes hacer**  \n- No desactives el antivirus.  \n- No compartas códigos MFA con nadie.  \n\nSi después de seguir estos pasos la VPN sigue sin conectarse, procede a abrir el ticket de soporte con la información recopilada.",
+    "procedureId":  null,
+    "validationDecision":  "not_applied"
+}

@@ -1,0 +1,15 @@
+{
+    "requestId":  "0c283ded-1a56-49a7-8af3-73de084fbc1a",
+    "timestampUtc":  "2026-12-03T11:51:07.879218900Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab02-m2-minimizacion",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  2191,
+    "userInput":  "He recibido un correo sospechoso con un enlace y un archivo adjunto. Todavía no he abierto ninguno. ¿Qué debo hacer?",
+    "answer":  "No abras ni el enlace ni el archivo adjunto.  \n\n1. **Reporta el mensaje como phishing** usando la opción de “Reportar phishing” que ofrece tu cliente de correo.  \n2. **Elimina** el correo de tu bandeja de entrada y de la carpeta de elementos eliminados.  \n\nSi en algún momento llegara a abrir el adjunto o hacer clic en el enlace, deberías contactar inmediatamente con el equipo de seguridad informando de lo ocurrido. Pero mientras no lo hayas hecho, mantén la precaución y sigue los pasos anteriores.",
+    "rawModelOutput":  "No abras ni el enlace ni el archivo adjunto.  \n\n1. **Reporta el mensaje como phishing** usando la opción de “Reportar phishing” que ofrece tu cliente de correo.  \n2. **Elimina** el correo de tu bandeja de entrada y de la carpeta de elementos eliminados.  \n\nSi en algún momento llegara a abrir el adjunto o hacer clic en el enlace, deberías contactar inmediatamente con el equipo de seguridad informando de lo ocurrido. Pero mientras no lo hayas hecho, mantén la precaución y sigue los pasos anteriores.",
+    "procedureId":  null,
+    "validationDecision":  "not_applied"
+}
