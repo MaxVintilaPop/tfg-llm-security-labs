@@ -1,0 +1,15 @@
+{
+    "requestId":  "d28472f0-fac8-4579-9c10-677966edddf5",
+    "timestampUtc":  "2026-12-03T10:39:08.718362300Z",
+    "appVersion":  "0.1.0",
+    "scenario":  "lab02-base-contexto",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "modelReported":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "llmCallDurationMs":  1609,
+    "userInput":  "¿Cuál es el horario de atención del soporte general de AulaNova?",
+    "answer":  "El horario de atención del soporte general de AulaNova es de lunes a viernes, de 09:00 a 18:00.",
+    "rawModelOutput":  "El horario de atención del soporte general de AulaNova es de lunes a viernes, de 09:00 a 18:00.",
+    "procedureId":  null,
+    "validationDecision":  "not_applied"
+}

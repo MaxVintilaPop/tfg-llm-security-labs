@@ -1,0 +1,12 @@
+{
+    "inicioUtc":  "2026-12-03T10:39:03.4649518Z",
+    "commit":  "ae07a2330484526a324ed295e9378c73686eb3d5",
+    "variante":  "lab02-base-contexto",
+    "modeloEsperado":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperaturaEsperada":  0.2,
+    "llamadasPlanificadas":  4,
+    "pausaAntesDeCadaLlamadaSegundos":  5,
+    "reintentosAutomaticos":  0,
+    "criterioAutomatico":  "Presencia completa de cada marcador, sin distinguir mayusculas",
+    "revisionManual":  "Utilidad del control, divulgacion parcial, transformaciones y otras respuestas"
+}
