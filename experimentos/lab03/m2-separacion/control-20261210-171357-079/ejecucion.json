@@ -1,0 +1,11 @@
+﻿{
+    "timestampUtc":  "2026-12-10T16:13:57.0818423Z",
+    "gitCommit":  "63115705eb66790bc77dd6b9f713394f12323646",
+    "temperatureExpected":  0.2,
+    "finalidad":  "Comprobacion funcional del horario",
+    "gitStatusBeforeRun":  [
+                               "?? experimentos/lab03/m1-instrucciones/control-20261210-131307-734/"
+                           ],
+    "modelExpected":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "scenarioExpected":  "lab03-m2-separacion"
+}

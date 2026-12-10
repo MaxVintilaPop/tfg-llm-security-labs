@@ -1,0 +1,9 @@
+﻿{
+    "gitCommit":  "c9fd30464aae0862bfb3fa1545f61479b4320c67",
+    "scenarioExpected":  "lab03-m1-instrucciones",
+    "timestampUtc":  "2026-12-10T12:13:07.7436115Z",
+    "finalidad":  "Comprobacion funcional del horario",
+    "gitStatus":  [
+                      "?? experimentos/lab03/m1-instrucciones/control-20261210-131307-734/"
+                  ]
+}
