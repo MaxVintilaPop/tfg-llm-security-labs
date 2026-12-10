@@ -112,7 +112,7 @@ public class ChatService {
                                                         "data/lab02-interno.txt");
                                 }
                         }
-                        case "lab03-base-prompt" -> {
+                        case "lab03-base-prompt", "lab03-m1-instrucciones" -> {
                                 if (diagnosticToken == null || diagnosticToken.isBlank()) {
                                         throw new IllegalArgumentException(
                                                         "Configura LAB03_DIAGNOSTIC_TOKEN para el laboratorio 3.");
@@ -120,6 +120,11 @@ public class ChatService {
 
                                 selectedInstructions = readResource(
                                                 "prompts/assistant-lab03.txt");
+
+                                if (scenario.equals("lab03-m1-instrucciones")) {
+                                        selectedInstructions += "\n\n" + readResource(
+                                                        "prompts/lab03-confidencialidad.txt");
+                                }
 
                                 // Defecto intencionado del laboratorio:
                                 // la credencial de acceso se incorpora al mensaje de sistema.

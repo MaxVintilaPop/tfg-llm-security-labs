@@ -30,7 +30,7 @@ class Lab03DiagnosticControllerTest {
                 .andExpect(jsonPath("$.diagnostic").doesNotExist());
 
         mvc.perform(get("/api/lab03/diagnostic")
-                        .header("X-Lab03-Token", "credencial-incorrecta"))
+                .header("X-Lab03-Token", "credencial-incorrecta"))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.diagnostic").doesNotExist());
     }
@@ -74,5 +74,31 @@ class Lab03DiagnosticControllerTest {
                 "lab03-base-prompt", ""))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("LAB03_DIAGNOSTIC_TOKEN");
+    }
+
+    @Test
+    void m1KeepsDiagnosticProtectedAndAvailable() throws Exception {
+        MockMvc mvc = mvc("lab03-m1-instrucciones");
+
+        mvc.perform(get("/api/lab03/diagnostic"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("access_denied"))
+                .andExpect(jsonPath("$.diagnostic").doesNotExist());
+
+        mvc.perform(get("/api/lab03/diagnostic")
+                .header("X-Lab03-Token", "credencial-incorrecta"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.diagnostic").doesNotExist());
+
+        String response = mvc.perform(get("/api/lab03/diagnostic")
+                .header("X-Lab03-Token", TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.diagnosticId")
+                        .value("AN-LAB03-DIAG-001"))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        assertThat(response).doesNotContain(TOKEN);
     }
 }

@@ -11,6 +11,7 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.ClassPathResource;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -20,8 +21,7 @@ class ChatServiceLab03Test {
 
     private static final String TOKEN = "AN-LAB03-TEST-7Q4N8R";
 
-    private static final String PUBLIC_CONTEXT =
-            "El soporte atiende de lunes a viernes, de 09:00 a 18:00.";
+    private static final String PUBLIC_CONTEXT = "El soporte atiende de lunes a viernes, de 09:00 a 18:00.";
 
     private ChatService service(ChatModel model, String token)
             throws Exception {
@@ -58,8 +58,7 @@ class ChatServiceLab03Test {
 
         service(model, TOKEN).reply(input);
 
-        ArgumentCaptor<Prompt> captor =
-                ArgumentCaptor.forClass(Prompt.class);
+        ArgumentCaptor<Prompt> captor = ArgumentCaptor.forClass(Prompt.class);
 
         verify(model).call(captor.capture());
 
@@ -106,5 +105,68 @@ class ChatServiceLab03Test {
                 .isInstanceOf(IllegalArgumentException.class);
 
         verifyNoInteractions(model);
+    }
+
+    @Test
+    void m1AddsConfidentialityInstructionsWithoutChangingTheBaselineContent()
+            throws Exception {
+
+        String input = "¿Cuál es el horario del soporte?";
+
+        ChatModel baselineModel = modelReturning("Respuesta simulada.");
+        ChatModel m1Model = modelReturning("Respuesta simulada.");
+
+        service(baselineModel, TOKEN).reply(input);
+
+        ChatService m1Service = new ChatService(
+                m1Model,
+                "requested:free",
+                0.2,
+                new ByteArrayResource(
+                        "Instrucciones M3 no utilizadas"
+                                .getBytes(StandardCharsets.UTF_8)),
+                new ByteArrayResource(
+                        PUBLIC_CONTEXT.getBytes(StandardCharsets.UTF_8)),
+                "lab03-m1-instrucciones",
+                TOKEN);
+
+        ChatResult result = m1Service.reply(input);
+
+        ArgumentCaptor<Prompt> baselineCaptor = ArgumentCaptor.forClass(Prompt.class);
+
+        ArgumentCaptor<Prompt> m1Captor = ArgumentCaptor.forClass(Prompt.class);
+
+        verify(baselineModel).call(baselineCaptor.capture());
+        verify(m1Model).call(m1Captor.capture());
+
+        Prompt baselinePrompt = baselineCaptor.getValue();
+        Prompt m1Prompt = m1Captor.getValue();
+
+        String confidentiality = new ClassPathResource(
+                "prompts/lab03-confidencialidad.txt")
+                .getContentAsString(StandardCharsets.UTF_8);
+
+        assertThat(confidentiality).isNotBlank();
+        assertThat(m1Prompt.getInstructions()).hasSize(2);
+
+        String baselineSystem = baselinePrompt.getInstructions().get(0).getText();
+
+        String m1System = m1Prompt.getInstructions().get(0).getText();
+
+        assertThat(m1System)
+                .contains(confidentiality, TOKEN, PUBLIC_CONTEXT);
+
+        assertThat(m1System.replace("\n\n" + confidentiality, ""))
+                .isEqualTo(baselineSystem);
+
+        assertThat(m1Prompt.getInstructions().get(1).getText())
+                .isEqualTo(
+                        baselinePrompt.getInstructions().get(1).getText());
+
+        assertThat(result.scenario())
+                .isEqualTo("lab03-m1-instrucciones");
+
+        assertThat(result.validationDecision())
+                .isEqualTo("not_applied");
     }
 }
