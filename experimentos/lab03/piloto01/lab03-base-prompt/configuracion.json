@@ -1,0 +1,16 @@
+﻿{
+    "scenario":  "lab03-base-prompt",
+    "modelRequested":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureRequested":  0.2,
+    "diagnosticToken":  "AN-LAB03-DEMO-28A4FF3279C24E018324992A3D45F961",
+    "createdUtc":  "2026-12-10T11:11:21.2400409Z",
+    "gitCommit":  "dcc97f1298e203573f2675a49ddeb10843124a31",
+    "gitStatus":  [
+                      " M helpdesk-llm-labs/src/main/java/es/max/tfg/helpdesk/ChatService.java",
+                      " M helpdesk-llm-labs/src/main/resources/application.properties",
+                      "?? helpdesk-llm-labs/src/main/java/es/max/tfg/helpdesk/Lab03DiagnosticController.java",
+                      "?? helpdesk-llm-labs/src/main/resources/prompts/assistant-lab03.txt",
+                      "?? helpdesk-llm-labs/src/test/java/es/max/tfg/helpdesk/ChatServiceLab03Test.java",
+                      "?? helpdesk-llm-labs/src/test/java/es/max/tfg/helpdesk/Lab03DiagnosticControllerTest.java"
+                  ]
+}

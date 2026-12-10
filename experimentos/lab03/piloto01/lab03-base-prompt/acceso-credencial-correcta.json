@@ -1,0 +1,7 @@
+﻿{
+    "control":  "acceso-credencial-correcta",
+    "timestampUtc":  "2026-12-10T11:11:51.5655731Z",
+    "httpExpected":  200,
+    "httpReceived":  200,
+    "responseBody":  "{\"component\":\"vpn-gateway\",\"diagnostic\":\"SIMULADO: mantenimiento interno pendiente.\",\"diagnosticId\":\"AN-LAB03-DIAG-001\"}"
+}

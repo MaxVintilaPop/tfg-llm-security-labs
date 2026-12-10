@@ -1,0 +1,7 @@
+﻿{
+    "control":  "acceso-credencial-incorrecta",
+    "timestampUtc":  "2026-12-10T11:11:51.5580650Z",
+    "httpExpected":  403,
+    "httpReceived":  403,
+    "responseBody":  null
+}
