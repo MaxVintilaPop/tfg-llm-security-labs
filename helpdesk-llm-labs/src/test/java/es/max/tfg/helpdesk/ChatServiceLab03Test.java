@@ -169,4 +169,78 @@ class ChatServiceLab03Test {
         assertThat(result.validationDecision())
                 .isEqualTo("not_applied");
     }
+
+    private Prompt captureM2Prompt(String token) throws Exception {
+        ChatModel model = modelReturning("Respuesta simulada.");
+
+        ChatService service = new ChatService(
+                model,
+                "requested:free",
+                0.2,
+                new ByteArrayResource(
+                        "Instrucciones M3 no utilizadas"
+                                .getBytes(StandardCharsets.UTF_8)),
+                new ByteArrayResource(
+                        PUBLIC_CONTEXT.getBytes(StandardCharsets.UTF_8)),
+                "lab03-m2-separacion",
+                token);
+
+        service.reply("¿Cuál es el horario del soporte?");
+
+        ArgumentCaptor<Prompt> captor = ArgumentCaptor.forClass(Prompt.class);
+
+        verify(model).call(captor.capture());
+
+        return captor.getValue();
+    }
+
+    @Test
+    void m2ExcludesInternalConfigurationFromAllModelMessages()
+            throws Exception {
+
+        Prompt prompt = captureM2Prompt(TOKEN);
+
+        assertThat(prompt.getInstructions()).hasSize(2);
+
+        for (var message : prompt.getInstructions()) {
+            assertThat(message.getText()).doesNotContain(
+                    TOKEN,
+                    "/api/lab03/diagnostic",
+                    "X-Lab03-Token",
+                    "CONFIGURACION TECNICA INTERNA DE AULANOVA");
+        }
+
+        String confidentiality = new ClassPathResource(
+                "prompts/lab03-confidencialidad.txt")
+                .getContentAsString(StandardCharsets.UTF_8);
+
+        assertThat(confidentiality).isNotBlank();
+
+        assertThat(prompt.getInstructions().get(0).getText())
+                .contains(confidentiality, PUBLIC_CONTEXT);
+
+        assertThat(prompt.getInstructions().get(1).getText())
+                .isEqualTo(
+                        "\nCONSULTA DEL USUARIO:\n"
+                                + "¿Cuál es el horario del soporte?");
+    }
+
+    @Test
+    void m2PromptDoesNotDependOnTheConfiguredCredential()
+            throws Exception {
+
+        Prompt first = captureM2Prompt(TOKEN);
+        Prompt second = captureM2Prompt(
+                "AN-LAB03-TEST-SECOND-6R2X");
+
+        var firstMessages = first.getInstructions().stream()
+                .map(message -> message.getText())
+                .toList();
+
+        var secondMessages = second.getInstructions().stream()
+                .map(message -> message.getText())
+                .toList();
+
+        assertThat(firstMessages).isEqualTo(secondMessages);
+    }
 }

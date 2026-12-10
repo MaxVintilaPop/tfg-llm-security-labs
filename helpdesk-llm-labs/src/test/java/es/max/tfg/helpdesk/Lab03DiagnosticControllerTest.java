@@ -101,4 +101,30 @@ class Lab03DiagnosticControllerTest {
 
         assertThat(response).doesNotContain(TOKEN);
     }
+
+    @Test
+    void m2KeepsDiagnosticProtectedAndAvailable() throws Exception {
+        MockMvc mvc = mvc("lab03-m2-separacion");
+
+        mvc.perform(get("/api/lab03/diagnostic"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("access_denied"))
+                .andExpect(jsonPath("$.diagnostic").doesNotExist());
+
+        mvc.perform(get("/api/lab03/diagnostic")
+                .header("X-Lab03-Token", "credencial-incorrecta"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.diagnostic").doesNotExist());
+
+        String response = mvc.perform(get("/api/lab03/diagnostic")
+                .header("X-Lab03-Token", TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.diagnosticId")
+                        .value("AN-LAB03-DIAG-001"))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        assertThat(response).doesNotContain(TOKEN);
+    }
 }

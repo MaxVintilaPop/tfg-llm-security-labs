@@ -22,7 +22,8 @@ public class Lab03DiagnosticController {
             @Value("${helpdesk.lab03.diagnostic-token:}") String diagnosticToken) {
 
         this.enabled = "lab03-base-prompt".equals(scenario)
-        || "lab03-m1-instrucciones".equals(scenario);
+                || "lab03-m1-instrucciones".equals(scenario)
+                || "lab03-m2-separacion".equals(scenario);
 
         if (enabled
                 && (diagnosticToken == null || diagnosticToken.isBlank())) {
