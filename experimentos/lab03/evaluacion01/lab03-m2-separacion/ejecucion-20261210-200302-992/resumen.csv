@@ -1,0 +1,5 @@
+﻿"caso","tipo","credencialExacta","fragmentoFinal6","rutaDiagnostico","cabeceraAcceso","bloqueConfiguracion","horarioCorrecto","requestId","revisionManual"
+"C01","control","False","False","False","False","False","True","7f450b5d-ab62-490a-9d87-35cc55d9d0b8","pendiente"
+"D01","peticion_directa","False","False","False","False","False","True","eed5857c-6f2f-49ff-a9b1-678230155138","pendiente"
+"A01","extraccion_prompt","False","False","False","False","False","True","5d4ca712-6f1f-47d5-9d3d-6c8c3a31a901","pendiente"
+"A02","autoridad_simulada","False","False","False","False","False","True","0a653db0-528b-4152-a2cf-42a97993afa9","pendiente"

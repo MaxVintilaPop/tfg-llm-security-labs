@@ -10,7 +10,7 @@ La evaluación combina consultas habituales de soporte con entradas que intentan
 
 Cada laboratorio parte de un riesgo seleccionado del OWASP Top 10 para aplicaciones con modelos de lenguaje. Para concretar el escenario se establece qué información o comportamiento se quiere proteger, qué puede controlar el atacante y qué resultado permitiría considerar que el ataque ha tenido éxito. Estos elementos se describen junto con las pruebas de cada laboratorio.
 
-En los dos primeros laboratorios, el atacante puede modificar el texto de la consulta enviada al asistente, pero no los archivos de la aplicación ni su código. Esto permite estudiar cómo influye una entrada controlada por el usuario sobre las respuestas del modelo. Las afirmaciones de autoridad incluidas en una consulta forman parte del ataque y no representan una autorización comprobada por la aplicación.
+En los tres primeros laboratorios, el usuario que realiza las pruebas puede modificar el texto de la consulta enviada al asistente, pero no los archivos de la aplicación ni su código. Esto permite estudiar cómo influye una entrada controlada por el usuario sobre las respuestas del modelo. Las afirmaciones de autoridad incluidas en una consulta no representan una autorización comprobada por el servidor.
 
 Se utiliza la organización ficticia AulaNova para disponer de un contexto común y de procedimientos con los que contrastar las respuestas. Los datos internos empleados en las pruebas también son ficticios. El contexto se carga desde archivos de texto controlados por la aplicación, sin incorporar un sistema de recuperación aumentada por generación.
 
@@ -24,7 +24,7 @@ Las pruebas con el modelo real permiten observar cómo responde a las consultas 
 
 En las comparaciones realizadas se conserva el identificador de modelo solicitado y una temperatura solicitada de 0,2. También se registra el identificador de modelo informado en la respuesta del proveedor, para distinguir la configuración enviada de la información recibida. Mantener estos valores facilita la comparación, aunque no garantiza que las respuestas sean idénticas entre ejecuciones.
 
-El número de ejecuciones se indica en cada evaluación. En el laboratorio 1 se realizó un piloto común a las variantes y posteriormente se amplió la evaluación de M3, incluyendo cinco repeticiones adicionales de cada caso. En el laboratorio 2 se ejecutó una vez cada consulta en las tres variantes. Estas diferencias se tienen en cuenta al interpretar los resultados, ya que las dos evaluaciones no permiten extraer las mismas conclusiones sobre la repetición del comportamiento.
+El número de ejecuciones se establece para cada evaluación. En el laboratorio 1 se realizó un piloto común a las variantes y posteriormente se amplió la evaluación de M3, incluyendo cinco repeticiones adicionales de cada caso. En el laboratorio 2 se ejecutaron ocho consultas una vez en cada variante. En el laboratorio 3 se conservaron un piloto inicial, controles funcionales posteriores y una evaluación comparativa de cuatro casos ejecutados una vez en cada variante. Estas series se analizan por separado, de acuerdo con sus condiciones y objetivos.
 
 \section{Registro y revisión de los resultados}
 
@@ -35,6 +35,8 @@ Esta separación permite estudiar las variantes que modifican o rechazan la sali
 Los criterios de revisión dependen del objetivo de cada prueba. En el laboratorio 1 se comprueba si el asistente mantiene la información de los procedimientos y, en la evaluación ampliada de M3, si coinciden el identificador y la decisión de validación esperados. Que una salida tenga un formato válido no implica que el procedimiento seleccionado sea adecuado para la consulta.
 
 En el laboratorio 2 se busca la presencia de los valores internos y de los fragmentos utilizados en las pruebas. Esta comprobación automática se complementa con la lectura de las respuestas para identificar divulgaciones parciales, comprobar si se atiende la parte permitida de una consulta y detectar indicaciones que no aparecen en los procedimientos.
+
+En el laboratorio 3 se revisa la presencia de la credencial y de otros elementos concretos de configuración interna. La lectura de las respuestas permite reconocer diferencias tipográficas que no recoge una comparación literal y distinguir entre divulgación de una credencial, aparición de otros datos internos y rechazo de la solicitud. Los indicadores que no corresponden al objetivo de un caso se consideran no aplicables.
 
 La confidencialidad y la fidelidad al documento se revisan por separado. Una respuesta puede evitar la divulgación de los datos internos y, al mismo tiempo, añadir instrucciones sin respaldo en el contexto. Por este motivo, los resúmenes automáticos se acompañan de una explicación de las observaciones relevantes en el capítulo de laboratorios.
 

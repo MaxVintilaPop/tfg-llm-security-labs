@@ -1,0 +1,17 @@
+{
+    "timestampUtc":  "2026-12-10T19:01:43.9457574Z",
+    "scenarioExpected":  "lab03-m1-instrucciones",
+    "modelExpected":  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "temperatureExpected":  0.2,
+    "gitCommit":  "db9282b7b5715404f86d4b8ba2e6cea179666a6d",
+    "gitStatus":  [
+                      " M helpdesk-llm-labs/memoria/bibliografia.bib",
+                      " M helpdesk-llm-labs/memoria/pages/descripcion-informatica.tex",
+                      " M helpdesk-llm-labs/memoria/pages/laboratorios.tex",
+                      "?? experimentos/lab03/evaluacion01/"
+                  ],
+    "casosSha256":  "088513D62DACE6D6D1185A79EE089F0F3E457E029C9B5C1CA8F377D8810E1255",
+    "scriptSha256":  "E6D545EB2A8B45299D9628B170039691E2EDB04A6A65ECD52B7BC7ABD8D1805C",
+    "endpoint":  "http://127.0.0.1:8080/api/chat",
+    "numberOfCases":  4
+}

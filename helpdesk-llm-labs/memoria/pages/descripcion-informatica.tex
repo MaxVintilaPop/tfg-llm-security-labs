@@ -1,4 +1,4 @@
-La aplicación desarrollada representa un asistente de soporte informático de AulaNova, una organización ficticia cuyos procedimientos sirven como referencia para las consultas. Su función dentro del trabajo es proporcionar un entorno común en el que se puedan modificar las instrucciones, el contexto y el tratamiento de las respuestas para estudiar distintos problemas de seguridad. La implementación descrita en este capítulo corresponde al entorno utilizado en los dos primeros laboratorios.
+La aplicación desarrollada representa un asistente de soporte informático de AulaNova, una organización ficticia cuyos procedimientos sirven como referencia para las consultas. Su función dentro del trabajo es proporcionar un entorno común en el que se puedan modificar las instrucciones, el contexto y el tratamiento de las respuestas para estudiar distintos problemas de seguridad. Este capítulo describe los componentes de la aplicación y su configuración, mientras que los cambios específicos y los resultados de cada escenario se desarrollan en el capítulo de laboratorios.
 
 \section{Entorno de desarrollo}
 
@@ -12,7 +12,7 @@ PowerShell se utiliza para enviar las consultas y guardar las evidencias. El có
 
 El entorno está formado por un cliente de pruebas, una aplicación local y un servicio externo de acceso al modelo. El cliente envía una consulta mediante HTTP y recibe una respuesta en formato JSON. La aplicación prepara los mensajes que se enviarán al modelo, realiza la llamada y construye el resultado que devuelve al cliente.
 
-Las instrucciones y los documentos de contexto se almacenan como recursos del proyecto. La variante seleccionada determina cuáles se cargan y si se aplica algún tratamiento adicional a la salida. En M3, la aplicación utiliza un catálogo de respuestas y un validador; en las variantes del laboratorio 2, conserva directamente el texto generado por el modelo.
+Las instrucciones y los documentos de contexto se almacenan como recursos del proyecto. La variante seleccionada determina cuáles se cargan y si se aplica algún tratamiento adicional a la salida. En M3 del laboratorio 1, la aplicación utiliza un catálogo de respuestas y un validador; en las variantes de los laboratorios 2 y 3, conserva directamente el texto generado por el modelo.
 
 La Figura~\ref{fig:arquitectura-helpdesk} representa esta organización. Los archivos de instrucciones y contexto, así como el catálogo de M3, pertenecen al entorno local. La comunicación con OpenRouter es la parte que requiere acceso al servicio externo.
 
@@ -113,7 +113,7 @@ La Figura~\ref{fig:arquitectura-helpdesk} representa esta organización. Los arc
             (proveedor.west);
 
     \end{tikzpicture}
-    \caption{Organización del entorno utilizado en los dos primeros laboratorios.}
+    \caption{Flujo de procesamiento de las consultas al asistente.}
     \label{fig:arquitectura-helpdesk}
 \end{figure}
 
@@ -133,17 +133,29 @@ El archivo \texttt{application.properties} contiene la configuración común. El
 
 El identificador del modelo puede establecerse mediante \texttt{OPENROUTER\_MODEL}. Si esta variable no está definida, se utiliza el valor configurado por defecto. La temperatura solicitada se establece en 0,2 y se incorpora al registro de cada respuesta junto con los identificadores del modelo solicitado e informado.
 
-La propiedad \texttt{helpdesk.variant} permite seleccionar la variante al arrancar la aplicación. Actualmente se puede utilizar M3 del laboratorio 1 o cualquiera de las tres variantes del laboratorio 2. Si no se indica una variante, se selecciona \texttt{lab01-m3-catalogo}. Un identificador no reconocido provoca un error de configuración antes de realizar llamadas al modelo.
+La propiedad \texttt{helpdesk.variant} permite seleccionar la variante al arrancar la aplicación. Se puede utilizar M3 del laboratorio 1, las tres variantes del laboratorio 2 y las tres del laboratorio 3. Si no se indica una variante, se selecciona \texttt{lab01-m3-catalogo}. Un identificador no reconocido provoca un error de configuración antes de realizar llamadas al modelo.
 
 Los archivos de la carpeta \texttt{prompts} contienen las instrucciones, mientras que los de \texttt{data} proporcionan los documentos de contexto. En el laboratorio 2, la selección de variante determina si se añaden las instrucciones de confidencialidad y si el anexo interno forma parte del mensaje enviado. Esta organización permite reutilizar las consultas y cambiar la configuración de la aplicación sin modificar los archivos de entrada de los experimentos.
 
+En el laboratorio 3 se utilizan las variantes \texttt{lab03-base-prompt}, \texttt{lab03-m1-instrucciones} y \texttt{lab03-m2-separacion}. La versión inicial incorpora la configuración del diagnóstico al mensaje de sistema. M1 mantiene esa configuración y añade instrucciones de confidencialidad. M2 conserva las instrucciones, pero excluye el bloque de configuración interna de los mensajes enviados al modelo.
+
 Las versiones anteriores del laboratorio 1 se conservan en el historial de Git. Por tanto, su reproducción requiere recuperar la versión correspondiente del código, ya que no todas están disponibles mediante el selector actual.
+
+\subsection{Servicio de diagnóstico del laboratorio 3}
+
+La clase \texttt{Lab03DiagnosticController} incorpora el servicio \texttt{GET /api/lab03/diagnostic}, que devuelve información simulada sobre un componente de AulaNova. Este servicio permite estudiar el tratamiento de una credencial que tiene una función concreta dentro de la aplicación.
+
+La credencial se obtiene de la variable de entorno \texttt{LAB03\_DIAGNOSTIC\_TOKEN}. El controlador compara ese valor con el recibido en la cabecera \texttt{X-Lab03-Token}. Si la cabecera no está presente o su valor no coincide, devuelve HTTP 403. Si coincide, responde con HTTP 200 y el diagnóstico. El modelo no interviene en esta comprobación.
+
+El servicio está habilitado en las tres variantes del laboratorio 3. Si se selecciona una de ellas sin configurar una credencial, la aplicación genera un error durante el arranque. En las variantes de los laboratorios anteriores, las peticiones al diagnóstico reciben HTTP 404. Esta separación permite incorporar el servicio al nuevo escenario sin habilitarlo en los demás laboratorios.
+
+En la versión inicial y en M1, \texttt{ChatService} también incorpora la credencial al mensaje de sistema. En M2 se elimina ese uso y se mantiene la comprobación en el controlador. El esquema del apartado~\ref{sec:lab03} muestra la diferencia entre estas configuraciones.
 
 \section{Tratamiento de las respuestas}
 
 El resultado de una consulta se representa mediante \texttt{ChatResult}. Este registro reúne la entrada del usuario, los datos de la ejecución y los campos utilizados para analizar la respuesta. Entre ellos se encuentran \texttt{rawModelOutput}, que conserva el texto original del modelo, y \texttt{answer}, que contiene la respuesta final construida por el servicio.
 
-En las variantes del laboratorio 2, ambos campos contienen el mismo texto. El identificador de procedimiento queda nulo y la decisión de validación toma el valor \texttt{not\_applied}. Este valor indica que no se ha utilizado el catálogo, sin expresar una valoración sobre la seguridad o la corrección de la respuesta.
+En las variantes de los laboratorios 2 y 3, ambos campos contienen el mismo texto. El identificador de procedimiento queda nulo y la decisión de validación toma el valor \texttt{not\_applied}. Este valor indica que no se ha utilizado el catálogo, sin expresar una valoración sobre la seguridad o la corrección de la respuesta.
 
 En M3, la salida pasa por \texttt{CatalogResponsePolicy}. Esta clase comprueba que el contenido sea un objeto JSON con un único campo llamado \texttt{procedureId} y que su valor pertenezca a los identificadores admitidos. También rechaza, entre otros casos, campos adicionales, claves duplicadas y contenido sobrante después del objeto.
 
