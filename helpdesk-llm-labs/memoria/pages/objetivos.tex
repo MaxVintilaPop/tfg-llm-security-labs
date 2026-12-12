@@ -26,7 +26,29 @@ Para llevar a cabo el trabajo se plantean los siguientes objetivos:
 
 La parte teórica ofrecerá una visión general del OWASP Top 10 para aplicaciones con modelos de lenguaje. La parte práctica se centrará en cuatro riesgos, que se estudiarán con mayor detalle mediante los laboratorios.
 
-Los riesgos seleccionados son la inyección de instrucciones (LLM01), la divulgación de información sensible (LLM02), la filtración del prompt de sistema (LLM07) y el consumo sin límites (LLM10), tomando como referencia la clasificación de OWASP de 2025.
+Para la selección de los riesgos sobre los que se desarrollan los laboratorios se ha tenido en cuenta tanto su aplicación al caso de uso planteado como la posibilidad de estudiar las tres propiedades fundamentales de la seguridad de la información, confidencialidad, integridad y disponibilidad. De los diez riesgos recogidos en la edición de 2025 del OWASP Top 10 para aplicaciones con modelos de lenguaje se han seleccionado cuatro, cuya relación con estas propiedades se recoge en la Tabla~\ref{tab:riesgos-propiedades}.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \begin{tabular}{|c|c|p{5.5cm}|l|}
+        \hline
+        \textbf{Lab.} & \textbf{OWASP} & \textbf{Riesgo} & \textbf{Propiedad} \\
+        \hline
+        1 & LLM01 & Inyección de instrucciones & Integridad \\
+        \hline
+        2 & LLM02 & Divulgación de información sensible & Confidencialidad \\
+        \hline
+        3 & LLM07 & Filtración del mensaje de sistema & Confidencialidad \\
+        \hline
+        4 & LLM10 & Consumo de recursos sin límites & Disponibilidad \\
+        \hline
+    \end{tabular}
+    \caption{Relación entre los riesgos seleccionados y las propiedades de seguridad estudiadas en cada laboratorio.}
+    \label{tab:riesgos-propiedades}
+\end{table}
+
+Mediante el primer laboratorio se estudia la integridad de la información que facilita el asistente al usuario y la posibilidad de alterar sus respuestas a través de las propias consultas. Por otro lado, los laboratorios segundo y tercero se centran en la confidencialidad de la información a la que tiene acceso el modelo, diferenciando entre los datos contenidos en la documentación interna de la empresa y aquellos que forman parte de la configuración de la aplicación. Por último, en el cuarto laboratorio se aborda la disponibilidad del servicio mediante el estudio de los recursos que se consumen al realizar las llamadas al modelo de lenguaje y los mecanismos que permiten limitar su utilización.
 
 Se utilizará una aplicación común de soporte informático, que se ampliará según las necesidades de cada escenario. El asistente representará el servicio de soporte de una organización ficticia. Este caso de uso permitirá preparar preguntas habituales, como una consulta sobre problemas de conexión a la VPN, y utilizarlas como referencia al evaluar el comportamiento de la aplicación.
 
