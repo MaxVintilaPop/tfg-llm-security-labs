@@ -141,6 +141,13 @@ public class ChatService {
                                 selectedContext = context.getContentAsString(
                                                 StandardCharsets.UTF_8);
                         }
+                        case "lab04-base" -> {
+                                selectedInstructions = readResource(
+                                                "prompts/assistant.txt");
+
+                                selectedContext = context.getContentAsString(
+                                                StandardCharsets.UTF_8);
+                        }
 
                         default -> throw new IllegalArgumentException(
                                         "Variante no admitida: " + scenario);
